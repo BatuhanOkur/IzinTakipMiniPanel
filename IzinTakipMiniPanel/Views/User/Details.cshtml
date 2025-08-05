@@ -1,0 +1,33 @@
+﻿@model IzinTakipMiniPanel.DTOs.UserDto
+
+@{
+    ViewData["Title"] = "Kullanıcı Detayı";
+    var departments = ViewBag.Departments as Dictionary<int, string>;
+}
+
+<div class="card mt-4">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Kullanıcı Detayı</h4>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Ad</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+
+            <dt class="col-sm-3">Soyad</dt>
+            <dd class="col-sm-9">@Model.Surname</dd>
+
+            <dt class="col-sm-3">E-Posta</dt>
+            <dd class="col-sm-9">@Model.Mail</dd>
+
+            <dt class="col-sm-3">Kullanıcı Tipi</dt>
+            <dd class="col-sm-9">@Model.UserType</dd>
+
+            <dt class="col-sm-3">Departman</dt>
+            <dd class="col-sm-9">@(Model.DepartmentId != null && departments != null ? departments[(int)Model.DepartmentId] : "Yok")</dd>
+        </dl>
+
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+        <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+    </div>
+</div>

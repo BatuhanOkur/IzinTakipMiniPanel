@@ -1,0 +1,18 @@
+﻿@model IzinTakipMiniPanel.DTOs.PermissionDto
+
+@{
+    ViewData["Title"] = "İzin Detayları";
+
+    var permissionTypes = ViewBag.PermissionTypes as Dictionary<int, string>;
+}
+
+<h2>İzin Detayları</h2>
+
+<div>
+    <p><strong>İzin Türü:</strong> @(permissionTypes.ContainsKey(Model.PermissionTypeId) ? permissionTypes[Model.PermissionTypeId] : "Bilinmiyor")</p>
+    <p><strong>Başlangıç Tarihi:</strong> @Model.StartDate.ToShortDateString()</p>
+    <p><strong>Bitiş Tarihi:</strong> @Model.EndDate.ToShortDateString()</p>
+    <p><strong>Onay Durumu:</strong> @(Model.isConfirmed ? "Onaylandı" : "Bekliyor")</p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Geri Dön</a>

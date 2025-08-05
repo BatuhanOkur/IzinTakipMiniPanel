@@ -1,0 +1,45 @@
+﻿@model List<IzinTakipMiniPanel.DTOs.UserDto>
+
+@{
+    ViewData["Title"] = "Kullanıcı Listesi";
+
+    var departments = ViewBag.Departments as Dictionary<int, string>;
+}
+
+<h2>Kullanıcılar</h2>
+<a class="btn btn-primary" asp-action="Create">Yeni Kullanıcı</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ad</th>
+            <th>Soyad</th>
+            <th>Mail</th>
+            <th>Departman</th>
+            <th>Kullanıcı Tipi</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Name</td>
+                <td>@user.Surname</td>
+                <td>@user.Mail</td>
+                <td>@(user.DepartmentId != null && departments != null ? departments[(int)user.DepartmentId] : "Yok")</td>
+                <td>@(user.UserType == 0 ? "Personel" : "Admin")</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" asp-controller="User" asp-action="Details" asp-route-id="@user.Id">Detay</a>
+                    <a class="btn btn-warning btn-sm" asp-controller="User" asp-action="Edit" asp-route-id="@user.Id">Düzenle</a>
+                    <form asp-action="Delete" asp-controller="User" asp-route-id="@user.Id" method="post" class="d-inline" onsubmit="return confirm('Bu kullanıcıyı silmek istediğinizden emin misiniz?');">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            <i class="fas fa-trash-alt"></i> Sil
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

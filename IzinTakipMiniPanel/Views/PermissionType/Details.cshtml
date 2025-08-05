@@ -1,0 +1,23 @@
+﻿@model IzinTakipMiniPanel.DTOs.PermissionTypeDto
+
+@{
+    ViewData["Title"] = "İzin Türü Detay";
+}
+
+<h2>İzin Türü Detay</h2>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">İzin Türü Adı</dt>
+            <dd class="col-sm-9">@Model.TypeName</dd>
+
+            <dt class="col-sm-3">Gün Kontrolü Yapılacak Mı?</dt>
+            <dd class="col-sm-9">
+                @(Model.WillBeDayCheck ? "Evet" : "Hayır")
+            </dd>
+        </dl>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+        <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+    </div>
+</div>

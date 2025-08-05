@@ -1,0 +1,51 @@
+﻿@model List<IzinTakipMiniPanel.DTOs.DepartmentDto>
+
+@{
+    ViewData["Title"] = "Departmanlar";
+}
+
+<h2>Departmanlar</h2>
+
+<div class="mb-3">
+    <a class="btn btn-success" asp-controller="Department" asp-action="Create">
+        + Yeni
+    </a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Departman Adı</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var department in Model)
+            {
+                <tr>
+                    <td>@department.Id</td>
+                    <td>@department.DepartmentName</td>
+                    <td>
+                        <a class="btn btn-primary btn-sm" asp-controller="Department" asp-action="Details" asp-route-id="@department.Id">Detay</a>
+                        <a class="btn btn-warning btn-sm" asp-controller="Department" asp-action="Edit" asp-route-id="@department.Id">Düzenle</a>
+                        <form asp-action="Delete" asp-controller="Department" asp-route-id="@department.Id" method="post" class="d-inline" onsubmit="return confirm('Bu departmanı silmek istediğinizden emin misiniz?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                <i class="fas fa-trash-alt"></i> Sil
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center">Henüz kayıtlı departman bulunmamaktadır.</td>
+            </tr>
+        }
+    </tbody>
+</table>

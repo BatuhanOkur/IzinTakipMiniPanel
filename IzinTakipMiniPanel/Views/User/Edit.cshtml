@@ -1,0 +1,49 @@
+﻿@using static IzinTakipMiniPanel.Constants.UserConstants
+@model IzinTakipMiniPanel.DTOs.UserDto
+
+@{
+    ViewData["Title"] = "Kullanıcı Güncelle";
+}
+
+<h2>Kullanıcıyı Güncelle</h2>
+
+<form asp-action="Edit" method="post">
+    <input asp-for="Id" type="hidden" />
+
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Surname"></label>
+        <input asp-for="Surname" class="form-control" />
+        <span asp-validation-for="Surname" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Mail"></label>
+        <input asp-for="Mail" class="form-control" />
+        <span asp-validation-for="Mail" class="text-danger"></span>
+    </div>
+
+    <input type="hidden" asp-for="Password" />
+
+    <div class="form-group">
+        <label asp-for="DepartmentId">Departman</label>
+        <select asp-for="DepartmentId" asp-items="ViewBag.Departments" class="form-control">
+            <option value="">Lütfen bir departman seçin</option>
+        </select>
+        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="UserType"></label>
+        <select asp-for="UserType" class="form-control" asp-items="Html.GetEnumSelectList<UserType>()">
+        </select>
+        <span asp-validation-for="UserType" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+</form>

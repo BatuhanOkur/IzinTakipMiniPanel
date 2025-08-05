@@ -1,0 +1,42 @@
+﻿@model IEnumerable<IzinTakipMiniPanel.DTOs.PermissionDto>
+
+@{
+    ViewData["Title"] = "İzin Listesi";
+    
+    var permissionTypes = ViewBag.PermissionTypes as Dictionary<int, string>;
+
+}
+
+<h2>İzin Listesi</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Yeni İzin Oluştur</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>İzin Türü</th>
+            <th>Başlangıç</th>
+            <th>Bitiş</th>
+            <th>Onay Durumu</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@(permissionTypes.ContainsKey(item.PermissionTypeId) ? permissionTypes[item.PermissionTypeId] : "Bilinmiyor")</td>
+                <td>@item.StartDate.ToShortDateString()</td>
+                <td>@item.EndDate.ToShortDateString()</td>
+                <td>@(item.isConfirmed ? "Onaylandı" : "Bekliyor")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Detay</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Düzenle</a>
+                    
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,29 @@
+﻿@model IzinTakipMiniPanel.DTOs.GeneralConfigDto
+
+@{
+    ViewData["Title"] = "Genel Ayarlar";
+}
+
+<h2 class="text-center my-4">Genel Ayarlar</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <div class="form-group mb-3">
+                        <label asp-for="MaxPermissionDayPerYear" class="form-label">
+                            Yıl İçinde Kullanılabilecek Maksimum İzin Günü
+                        </label>
+                        <input asp-for="MaxPermissionDayPerYear" class="form-control" />
+                        <span asp-validation-for="MaxPermissionDayPerYear" class="text-danger"></span>
+                    </div>
+
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-primary">Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
